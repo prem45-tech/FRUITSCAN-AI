@@ -1,0 +1,45 @@
+
+# Python cache files
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+venv/
+.venv/
+fruitscan-torch/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# IDE and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# SQLite databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Downloaded datasets
+downloads/
+cleaned_dataset/
+fruit_validator_dataset/
+split_dataset/
+split_dataset_v2/
+split_dataset_v3/
+
+# Generated model analysis results
+ml/results/
+
+# Temporary files and logs
+*.log
+*.tmp
+*.bak
+
+# Backup model checkpoint
+ml/saved_model/best_model.pth

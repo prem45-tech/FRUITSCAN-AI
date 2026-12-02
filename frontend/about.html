@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About | FruitScan AI</title>
+
+    <script>
+        (function () {
+            try {
+                const savedTheme = localStorage.getItem("fruitscan-theme");
+                document.documentElement.dataset.theme =
+                    savedTheme === "dark" ? "dark" : "light";
+            } catch (error) {
+                document.documentElement.dataset.theme = "light";
+            }
+        })();
+    </script>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/about.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <a href="index.html" class="logo">
+            FruitScan<span>AI</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="index.html#features">Features</a>
+            <a href="index.html#how-it-works">How It Works</a>
+            <a href="scanner.html">Scanner</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="storage.html">Storage Guide</a>
+            <a href="about.html" aria-current="page">About</a>
+        </nav>
+
+        <div class="nav-actions">
+
+            <button class="theme-toggle" id="themeToggle" type="button">
+                🌙 Dark Mode
+            </button>
+
+            <a href="scanner.html" class="nav-button">
+                Try Fruit Scanner
+            </a>
+
+        </div>
+
+    </header>
+
+    <main>
+
+        <section class="about-hero">
+            <div class="container">
+
+                <span class="section-tag">ABOUT FRUITSCAN AI</span>
+
+                <h1>Making Fruit Freshness<br>Detection Smarter</h1>
+
+                <p>
+                    FruitScan AI uses artificial intelligence and image
+                    processing to help assess fruit freshness from images.
+                </p>
+
+            </div>
+        </section>
+
+        <section class="about-section">
+            <div class="container about-grid">
+
+                <div class="about-content">
+
+                    <span class="section-tag">OUR PURPOSE</span>
+
+                    <h2>Why FruitScan AI?</h2>
+
+                    <p>
+                        Identifying fruit freshness by appearance can be
+                        difficult. FruitScan AI aims to make this process
+                        easier through an AI-powered image classification
+                        system.
+                    </p>
+
+                    <p>
+                        Users can upload a fruit image and receive a
+                        prediction about its freshness level, along with
+                        useful storage recommendations.
+                    </p>
+
+                </div>
+
+                <div class="about-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=900"
+                        alt="Fresh fruits arranged together"
+                    >
+
+                </div>
+
+            </div>
+        </section>
+
+        <section class="technology-section">
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <span class="section-tag">OUR TECHNOLOGY</span>
+
+                    <h2>Technology Behind FruitScan AI</h2>
+
+                    <p>
+                        The project combines machine learning, image
+                        processing and web development.
+                    </p>
+
+                </div>
+
+                <div class="technology-grid">
+
+                    <div class="technology-card">
+                        <div class="tech-icon">🧠</div>
+                        <h3>Deep Learning</h3>
+                        <p>
+                            A CNN-based image classification model using
+                            MobileNetV2 transfer learning.
+                        </p>
+                    </div>
+
+                    <div class="technology-card">
+                        <div class="tech-icon">📷</div>
+                        <h3>Image Processing</h3>
+                        <p>
+                            Image preprocessing techniques prepare uploaded
+                            images for model prediction.
+                        </p>
+                    </div>
+
+                    <div class="technology-card">
+                        <div class="tech-icon">💻</div>
+                        <h3>Web Application</h3>
+                        <p>
+                            HTML, CSS and JavaScript provide the frontend,
+                            while Python Flask handles backend operations.
+                        </p>
+                    </div>
+
+                    <div class="technology-card">
+                        <div class="tech-icon">🗄️</div>
+                        <h3>Data Storage</h3>
+                        <p>
+                            SQLite stores prediction history and related
+                            application records.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <section class="freshness-section">
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <span class="section-tag">FRESHNESS CATEGORIES</span>
+
+                    <h2>Three Levels of Freshness</h2>
+
+                    <p>
+                        The model classifies fruit images into three
+                        freshness categories using labelled training data.
+                    </p>
+
+                </div>
+
+                <div class="freshness-grid">
+
+                    <div class="freshness-card fresh">
+                        <span class="freshness-emoji">🍏</span>
+                        <h3>Fresh</h3>
+                        <p>
+                            Fruit classified as fresh based on visual
+                            patterns learned by the model.
+                        </p>
+                    </div>
+
+                    <div class="freshness-card moderate">
+                        <span class="freshness-emoji">🍎</span>
+                        <h3>Mild</h3>
+                        <p>
+                            Fruit showing visual characteristics associated
+                            with an intermediate freshness stage.
+                        </p>
+                    </div>
+
+                    <div class="freshness-card spoiled">
+                        <span class="freshness-emoji">🍂</span>
+                        <h3>Rotten</h3>
+                        <p>
+                            Fruit showing visual signs associated with
+                            spoilage in the training data.
+                        </p>
+                    </div>
+
+                </div>
+
+                <p class="freshness-note">
+                    Note: Image-based predictions are estimates and cannot
+                    guarantee that fruit is safe to eat.
+                </p>
+
+            </div>
+        </section>
+
+        <section class="about-cta">
+            <div class="container">
+
+                <h2>Ready to Explore FruitScan AI?</h2>
+
+                <p>Upload a fruit image and explore the scanner.</p>
+
+                <a href="scanner.html" class="cta-button">
+                    Try Fruit Scanner
+                </a>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+
+        <a href="index.html" class="logo">
+            FruitScan<span>AI</span>
+        </a>
+
+        <p>Intelligent fruit freshness analysis.</p>
+
+        <p class="copyright">
+            © 2026 FRUITSCAN AI. All rights reserved.
+        </p>
+
+    </footer>
+
+    <script src="js/main.js"></script>
+
+</body>
+</html>

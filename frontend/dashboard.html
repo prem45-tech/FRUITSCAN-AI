@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | FRUITSCAN AI</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+
+    <script>
+        (function () {
+            try {
+                const savedTheme = localStorage.getItem("fruitscan-theme");
+                document.documentElement.dataset.theme =
+                    savedTheme === "dark" ? "dark" : "light";
+            } catch (error) {
+                document.documentElement.dataset.theme = "light";
+            }
+        })();
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <a href="index.html" class="logo">
+            FruitScan<span>AI</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="index.html#features">Features</a>
+            <a href="index.html#how-it-works">How It Works</a>
+            <a href="scanner.html">Scanner</a>
+            <a href="dashboard.html" aria-current="page">Dashboard</a>
+            <a href="storage.html">Storage Guide</a>
+            <a href="about.html">About</a>
+        </nav>
+
+        <div class="nav-actions">
+
+            <button class="theme-toggle" id="themeToggle" type="button">
+                🌙 Dark Mode
+            </button>
+
+            <a href="scanner.html" class="nav-button">
+                New Scan +
+            </a>
+
+        </div>
+
+    </header>
+
+    <main class="dashboard-page">
+
+        <section class="dashboard-heading">
+
+            <div>
+                <span class="section-tag">ANALYTICS OVERVIEW</span>
+
+                <h1>Dashboard</h1>
+
+                <p>
+                    Monitor your fruit freshness analysis activity.
+                </p>
+            </div>
+
+            <button class="clear-button" id="clearHistory" type="button">
+                Clear History
+            </button>
+
+        </section>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon total-icon">📊</div>
+                <p>Total Scans</p>
+                <h2 id="totalScans">0</h2>
+                <span>All analyses</span>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon fresh-icon">✓</div>
+                <p>Fresh Fruits</p>
+                <h2 id="freshCount">0</h2>
+                <span>Fresh predictions</span>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon moderate-icon">◷</div>
+                <p>Moderately Fresh</p>
+                <h2 id="moderateCount">0</h2>
+                <span>Moderate predictions</span>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon spoiled-icon">!</div>
+                <p>Spoiled Fruits</p>
+                <h2 id="spoiledCount">0</h2>
+                <span>Spoiled predictions</span>
+            </div>
+
+        </section>
+
+        <section class="analytics-grid">
+
+            <div class="dashboard-card">
+
+                <div class="card-heading">
+                    <div>
+                        <h2>Freshness Distribution</h2>
+                        <p>Breakdown of fruit predictions</p>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="freshnessChart"></canvas>
+                </div>
+
+            </div>
+
+            <div class="dashboard-card">
+
+                <div class="card-heading">
+                    <div>
+                        <h2>Scanning Overview</h2>
+                        <p>Current analysis statistics</p>
+                    </div>
+                </div>
+
+                <div class="overview-content">
+
+                    <div class="overview-item">
+                        <span class="overview-dot fresh-dot"></span>
+                        <span>Fresh</span>
+                        <strong id="freshPercentage">0%</strong>
+                    </div>
+
+                    <div class="overview-item">
+                        <span class="overview-dot moderate-dot"></span>
+                        <span>Moderately Fresh</span>
+                        <strong id="moderatePercentage">0%</strong>
+                    </div>
+
+                    <div class="overview-item">
+                        <span class="overview-dot spoiled-dot"></span>
+                        <span>Spoiled</span>
+                        <strong id="spoiledPercentage">0%</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="dashboard-card history-card">
+
+            <div class="card-heading">
+
+                <div>
+                    <h2>Recent Scans</h2>
+                    <p>Your latest fruit freshness predictions</p>
+                </div>
+
+                <a href="scanner.html" class="history-link">
+                    New Scan →
+                </a>
+
+            </div>
+
+            <div class="history-toolbar">
+
+                <div class="history-search">
+                    <input
+                        type="search"
+                        id="historySearch"
+                        placeholder="Search by image filename..."
+                        aria-label="Search scans by image filename"
+                    >
+                </div>
+
+                <div class="history-filters">
+
+                    <select id="freshnessFilter" aria-label="Filter by freshness">
+                        <option value="all">All Freshness Levels</option>
+                        <option value="fresh">Fresh</option>
+                        <option value="mild">Moderately Fresh</option>
+                        <option value="rotten">Spoiled</option>
+                    </select>
+
+                    <select id="sortOrder" aria-label="Sort scan history">
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                    </select>
+
+                    <button type="button" id="resetFilters">
+                        Reset Filters
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="history-results">
+                <p id="matchingCount">Showing 0 scans</p>
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Fruit</th>
+                            <th>Freshness</th>
+                            <th>Confidence</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="historyTable">
+
+                        <tr>
+                            <td colspan="4" class="empty-history">
+                                No scan history available yet.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+
+        <a href="index.html" class="logo">
+            FruitScan<span>AI</span>
+        </a>
+
+        <p>Intelligent fruit freshness analysis.</p>
+
+        <p class="copyright">
+            © 2026 FRUITSCAN AI. All rights reserved.
+        </p>
+
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/dashboard.js"></script>
+
+</body>
+</html>
